@@ -1,0 +1,5 @@
+-- Runs once in FREEPDB1 on first start. Two users so we can simulate a Vault rotation.
+CREATE USER APP_A IDENTIFIED BY "PassA_123";
+GRANT CREATE SESSION TO APP_A;
+CREATE USER APP_B IDENTIFIED BY "PassB_456";
+GRANT CREATE SESSION TO APP_B;

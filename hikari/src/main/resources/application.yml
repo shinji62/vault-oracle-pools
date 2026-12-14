@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: demo
+  config:
+    import: vault://
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    driver-class-name: oracle.jdbc.OracleDriver
+    # username/password are injected by Spring Cloud Vault, do not set them here
+    hikari:
+      maximum-pool-size: 10
+      max-lifetime: 240000      # 4 min, shorter than the 5m max_ttl
+      keepalive-time: 30000
+      connection-timeout: 5000
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      authentication: TOKEN
+      token: ${VAULT_TOKEN}
+      database:
+        enabled: true
+        role: app-static          # static role: Vault rotates the password of one fixed Oracle user
+        static-role: true         # use app-role + false for dynamic V_ users (kills in-flight queries)
+        backend: database
+        username-property: spring.datasource.username
+        password-property: spring.datasource.password
+      config:
+        lifecycle:
+          enabled: true
+          min-renewal: 10s
+          expiry-threshold: 20s
+          lease-strategy: retain-on-io-error
+
+logging.level.org.springframework.vault: INFO   # DEBUG logs lease ids and secret paths

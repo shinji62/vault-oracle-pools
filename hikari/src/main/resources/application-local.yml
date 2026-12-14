@@ -1,0 +1,8 @@
+spring:
+  cloud:
+    vault:
+      enabled: false
+  datasource:
+    url: jdbc:oracle:thin:@//oracle:1521/FREEPDB1
+    username: APP_A
+    password: PassA_123

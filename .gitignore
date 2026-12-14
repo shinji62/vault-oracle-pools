@@ -1,0 +1,19 @@
+# Vault Enterprise licenses and anything that looks like a credential
+*.hclic
+*.hclic.*
+vault*.lic
+*.license
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.p12
+*.token
+.vault-token
+# Build output / IDE
+target/
+*.log
+.idea/
+.vscode/
+.DS_Store
